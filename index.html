@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMF Maker · Colour, Material & Finish board finder</title>
+  <meta name="description" content="Type a brief and get a researched colour, material and finish board built from open imagery, art collections and current trend colour.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='11' height='32' fill='%2385CED1'/%3E%3Crect x='11' width='11' height='32' fill='%23C46B4E'/%3E%3Crect x='22' width='10' height='32' fill='%232A2725'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <nav class="top">
+    <a class="brand" href="./"><i></i><i></i><i></i>CMF Maker</a>
+    <span class="dim">Colour · Material · Finish</span>
+  </nav>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Board finder</p>
+      <h2>Describe a product, a mood or a place.<br><em>We research it into a CMF board.</em></h2>
+      <form id="form" class="prompt">
+        <textarea id="prompt" rows="2" placeholder="e.g. Warm Scandinavian kitchen appliance, calm and tactile, oak and soft white" aria-label="Board brief"></textarea>
+        <div class="prompt-row">
+          <label class="toggle"><input type="checkbox" id="trend" checked><span></span>Blend in Pantone 2027 trend colour</label>
+          <button id="go" type="submit">Build board <span>→</span></button>
+        </div>
+      </form>
+      <div id="examples" class="examples"></div>
+      <div id="history" class="examples history"></div>
+      <ol id="steps" class="steps" hidden></ol>
+      <p class="sources dim">Searches Openverse (openly licensed photos), the Art Institute of Chicago, the Cleveland Museum of Art and Wikimedia Commons. Palettes are extracted from the found imagery and blended with your colour words and the current Pantone Color of the Year.</p>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="toolbar">
+        <div id="layouts" class="seg"></div>
+        <div class="actions">
+          <button id="shuffle" type="button" title="Re-pick the palette from the same research">Shuffle palette</button>
+          <button id="share" type="button">Copy link</button>
+          <button id="json" type="button">Spec JSON</button>
+          <button id="print" type="button" class="primary">Save PDF</button>
+          <button id="new" type="button" class="ghost">New brief</button>
+        </div>
+      </div>
+      <p class="hint dim">Click a swatch to copy its hex, click an image for its source, and click the title to rename the board.</p>
+      <div class="stage-wrap"><div id="stage"></div></div>
+      <details class="credits">
+        <summary>Sources & image credits (<span id="creditCount">0</span>)</summary>
+        <ul id="credits"></ul>
+      </details>
+    </section>
+  </main>
+
+  <div id="lightbox" hidden>
+    <div class="lb-inner">
+      <button class="lb-close" type="button" aria-label="Close">×</button>
+      <img id="lb-img" alt="" referrerpolicy="no-referrer">
+      <div id="lb-cap"></div>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
