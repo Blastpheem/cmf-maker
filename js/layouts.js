@@ -89,15 +89,17 @@ function section(label, body, cls = '') {
 // ------------------------------------------------------------- Editorial
 export function editorial(b) {
   return `<div class="board l-editorial">
-    <div class="e-title">${titleBlock(b)}${ratioBar(b.palette)}</div>
+    <div class="e-left">
+      <div class="e-title">${titleBlock(b)}${ratioBar(b.palette)}</div>
+      ${section('Colour', `<div class="e-palette">${b.palette.map((s) => chip(s)).join('')}</div>`, 'e-col')}
+      <div class="e-trend">${trendCard(b)}</div>
+    </div>
     <div class="e-hero">${img(b.hero[0] || b.products[0], 'fill', 'Mood')}</div>
     <div class="e-moods">${img(b.hero[1] || b.products[1], 'fill')}${img(b.hero[2] || b.art[0], 'fill')}</div>
-    ${section('Colour', `<div class="e-palette">${b.palette.map((s) => chip(s)).join('')}</div>`, 'e-col')}
     ${section('Material & finish', `<div class="e-mats">${b.materials.map((m, i) => material(m, { tint: null })).join('')}</div>`, 'e-mat')}
     ${section('Products', `<div class="grid g4">${b.products.slice(0, 4).map((x) => img(x, 'sq')).join('')}</div>`, 'e-prod')}
     ${section('Fashion', `<div class="grid g2">${b.fashion.slice(0, 2).map((x) => img(x, 'tall')).join('')}</div>`, 'e-fash')}
     ${section('Art & objects', `<div class="grid g2">${[b.art[0], b.objects[0], b.art[1], b.objects[1]].filter(Boolean).slice(0, 4).map((x) => img(x, 'sq')).join('')}</div>`, 'e-art')}
-    <div class="e-trend">${trendCard(b)}</div>
   </div>`;
 }
 
@@ -142,9 +144,8 @@ export function collage(b) {
 export function specSheet(b) {
   return `<div class="board l-spec">
     <div class="s-bar"><span>CMF SPECIFICATION</span><span class="mono">REV A · ${new Date(b.createdAt).toISOString().slice(0, 10)}</span></div>
-    <div class="s-head">${titleBlock(b, { compact: true })}</div>
+    <div class="s-left">${titleBlock(b, { compact: true })}<div><h3 class="sec-label">Part breakdown</h3>${specTable(b)}</div></div>
     <div class="s-hero">${img(b.products[0] || b.hero[0], 'fill')}${callouts(b)}</div>
-    <div class="s-table">${specTable(b)}</div>
     ${section('Colour standards', `<div class="s-chips">${b.palette.map((s) => chip(s, { size: 'sm' })).join('')}</div>`, 's-col')}
     ${section('Materials & finishes', `<div class="s-mats">${b.materials.map((m) => material(m, { size: 'sm' })).join('')}</div>`, 's-mat')}
     ${section('References', `<div class="grid g6">${[...b.products.slice(1, 3), b.fashion[0], b.art[0], b.objects[0], b.hero[1]].filter(Boolean).map((x) => img(x, 'sq')).join('')}</div>`, 's-ref')}
