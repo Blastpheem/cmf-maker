@@ -86,10 +86,13 @@ async function openverse(q, { n = 12, category } = {}) {
 // Art Institute of Chicago: public-domain artworks with dominant colour data.
 async function artic(q, { n = 12 } = {}) {
   const p = new URLSearchParams({ q, limit: String(n), fields: 'id,title,image_id,artist_title,date_display,color,is_public_domain,medium_display' });
-  p.set('query[term][is_public_domain]', 'true');
   const j = await getJSON(`https://api.artic.edu/api/v1/artworks/search?${p}`);
   const iiif = j.config?.iiif_url || 'https://www.artic.edu/iiif/2';
-  return (j.data || []).filter((d) => d.image_id).map((d) => ({
+  // Prefer public-domain works; keep others only if there are too few.
+  let rows = (j.data || []).filter((d) => d.image_id);
+  const pd = rows.filter((d) => d.is_public_domain);
+  if (pd.length >= 3) rows = pd;
+  return rows.map((d) => ({
     id: 'aic-' + d.id,
     title: d.title,
     thumb: `${iiif}/${d.image_id}/full/400,/0/default.jpg`,
@@ -97,7 +100,7 @@ async function artic(q, { n = 12 } = {}) {
     link: `https://www.artic.edu/artworks/${d.id}`,
     creator: d.artist_title || 'Unknown',
     meta: [d.date_display, d.medium_display].filter(Boolean).join(' · '),
-    license: 'CC0 (public domain)',
+    license: d.is_public_domain ? 'CC0 (public domain)' : 'In copyright: reference only',
     source: 'Art Institute of Chicago',
     color: d.color ? hslToRgb(d.color.h, d.color.s, d.color.l) : null,
   }));
